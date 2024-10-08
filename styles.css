@@ -37,21 +37,27 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    color: rgb(118, 171, 174)
-}
-
 svg {
 
     height: 30px;
 }
+
+
+/* Navbar styling */
 
 .nav_container {
     display: flex;
     align-items: center;
     overflow: hidden;
     padding: 1rem;
+    
 }
+
+.nav_container a:hover {
+    color: rgb(118, 171, 174);
+    font-size: 17px;
+}
+
 
 .nav_container ul {
     list-style-type: none;
@@ -66,6 +72,7 @@ svg {
     display: flex;
     align-items: center;
     gap: 5px;
+    transition-duration: 0.2s;
 }
 
 .logo_container {
@@ -75,11 +82,152 @@ svg {
    gap: 5px;
 }
 
+.logo_container a {
+    transition-duration: 0.2s;
+}
+
 .github_container {
     display: flex;
     align-items: center;
     gap: 5px;
 }
+
+.github_container a {
+    transition-duration: 0.2s;
+}
+
+/* Dropdown navbar small screen */
+
+
+
+/* Hero styling */
+
+.hero_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 780px;
+    margin: auto;
+    margin-top: 100px;
+}
+
+.hero_text {
+    text-align: center;
+    margin-right: 50px;
+}
+
+.hero_image {
+
+}
+
+.hero_title {
+    color: rgb(118, 171, 174);
+    margin-bottom: 20px;
+}
+
+.hero_button {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: rgb(118, 171, 174);
+    color: rgb(238, 238, 238);
+    text-decoration: none;
+    border: none;
+    font-size: 14px;
+    border-radius: 4px;
+    transition-duration: 0.4s;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+    cursor: pointer;
+}
+
+.hero_button:hover {
+    background-color: rgb(49, 54, 63);
+    transform: scale(1.1);
+}
+
+/* Projects styling */
+
+.projects_container {
+    margin-top: 150px;
+}
+
+.projects_title {
+    text-align: center;
+    margin-bottom: 50px;
+    color: rgb(118, 171, 174);
+}
+
+.projects_scroll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.projects_item {
+    display: flex;
+    align-items: center;
+}
+
+.projects_text {
+    margin-left: 10px;
+    overflow: auto;
+}
+
+.projects_link {
+    display: flex;
+    align-items: center;
+    transition-duration: 0.4s;
+}
+
+.image-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+    border-style: solid;
+    border-color: rgb(118, 171, 174);
+    border-width: 3px;
+  }
+  
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+  }
+  
+  .image-container .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0); /* Initially transparent */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    opacity: 0;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+  }
+  
+  .image-container:hover img {
+    transform: scale(1.1); /* Optional zoom effect on hover */
+  }
+  
+  .image-container:hover .overlay {
+    background-color: rgb(118, 171, 174); /* Solid color overlay */
+    opacity: 1;
+  }
+
+
+.projects_link:hover {
+    transform: scale(1.02);
+}
+
+/* About me styling */
+
+
 
 /* Responsive styles */
 
@@ -88,8 +236,5 @@ svg {
         display: none;
     }
 }
-
-
-
 
 
