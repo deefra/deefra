@@ -1,6 +1,3 @@
-<h1 align="center">Dave Alkema</h1>
-
-<p align="center"><code>backend developer</code></p>
 
 <p align="center">
   <a href="https://deefra.github.io/deefra/"><img alt="portfolio" src="https://img.shields.io/badge/portfolio-deefra.github.io-1a7f37?style=for-the-badge&labelColor=161b22"></a>
