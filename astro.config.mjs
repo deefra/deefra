@@ -3,6 +3,5 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://deefra.github.io',
-	base: '/deefra',
+	site: 'https://davealkema.nl',
 });
