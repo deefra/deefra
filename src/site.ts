@@ -7,7 +7,7 @@ export const site = {
 	host: 'dave', // shell prompt: guest@dave
 	owner: 'dave', // contact page: finger dave
 	accent: '#6cb6eb', // blue; green and the rest are in styles/global.css
-	email: 'deefraMail@proton.me',
+	email: 'dave@websitefactory.co.nl',
 	github: { label: '@deefra', url: 'https://github.com/deefra' },
 	linkedin: { label: '/in/dave-alkema-7a82a4193', url: 'https://www.linkedin.com/in/dave-alkema-7a82a4193/' },
 	contactIntro: "I'm open to work, collaborations, or just saying hi.",
