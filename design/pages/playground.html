@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playground</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#d7dae0}a:hover{color:#fff}
+.k{display:inline-flex;align-items:center;min-height:44px;color:#8a91a8;text-decoration:none}
+.k:hover{color:#fff}
+.f{min-height:40px;padding:0 14px;border:1px solid #3b4256;font:14px 'JetBrains Mono',monospace;cursor:pointer}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid #2a2f40;color:#d7dae0;text-decoration:none;min-height:150px;box-sizing:border-box}
+.card:hover,.card:focus-visible{border-color:#d7dae0;background:#141724;outline:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #0c0d14; color: #d7dae0; font: 16px/1.6 'JetBrains Mono', monospace; display: flex; flex-direction: column">
+<header style="width: 100%; max-width: 880px; box-sizing: border-box; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; font-size: 14px; border-bottom: 1px solid #1f2333">
+<a class="k" href="BbsHome.dc.html" style="font: 26px 'VT323', monospace; color: #fff">[YOUR NAME]</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 24px">
+<a class="k" href="BbsProjects.dc.html"><span style="color: {{accent}}">[P]</span>&nbsp;projects</a>
+<a class="k" href="BbsPlayground.dc.html" aria-current="page" style="color: #fff"><span style="color: {{accent}}">[G]</span>&nbsp;playground</a>
+<a class="k" href="BbsContact.dc.html"><span style="color: {{accent}}">[C]</span>&nbsp;contact</a>
+</nav>
+</header>
+<main style="flex: 1; width: 100%; max-width: 880px; box-sizing: border-box; margin: 0 auto; padding: 56px 24px 64px">
+<div style="color: #8a91a8; font-size: 14px">guest@[yourname]:<span style="color: {{accent}}">~/playground</span>$ ls</div>
+<h1 style="margin: 12px 0 8px; font: 400 80px/0.9 'VT323', monospace; color: #fff; text-shadow: 3px 3px 0 {{accent}}">playground</h1>
+<p style="margin: 0 0 32px; color: #8a91a8">small things that run in your browser. no install, no sign-up.</p>
+<div role="group" aria-label="Filter by type" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" class="f" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<a class="card" href="BbsToy.dc.html">
+<span style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: {{it.color}}">[{{it.type}}]</span><span style="color: #5a6178">{{it.added}}</span></span>
+<span style="font-size: 18px; font-weight: 700; color: #fff">{{it.name}}</span>
+<span style="color: #8a91a8; font-size: 14px; flex: 1">{{it.desc}}</span>
+<span style="color: {{accent}}; font-size: 14px">run ▶</span>
+</a>
+</sc-for>
+</div>
+</main>
+<footer style="padding: 16px 24px; text-align: center; font-size: 13px; color: #5a6178">NO CARRIER</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#ff6ad5","options":["#ff6ad5","#5ce1e6","#7cf29a","#ffd166"]},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+const accent = this.props.accent ?? '#ff6ad5';
+const on = (this.state && this.state.filter) || 'all';
+const colors = { game: '#ff6ad5', tool: '#5ce1e6', toy: '#ffd166' };
+const all = [
+{ type: 'game', name: '[game-one]', desc: '[One line: what you do in it.]', added: '[MM/YY]' },
+{ type: 'tool', name: '[calculator]', desc: '[One line: what it calculates.]', added: '[MM/YY]' },
+{ type: 'toy', name: '[toy-one]', desc: '[One line: what it shows or does.]', added: '[MM/YY]' },
+{ type: 'game', name: '[game-two]', desc: '[One line: what you do in it.]', added: '[MM/YY]' },
+{ type: 'tool', name: '[tool-two]', desc: '[One line: what it helps with.]', added: '[MM/YY]' },
+{ type: 'toy', name: '[toy-two]', desc: '[One line: what it shows or does.]', added: '[MM/YY]' }
+];
+const filters = [['all', 'all'], ['game', 'games'], ['tool', 'tools'], ['toy', 'toys']].map(([id, label]) => ({
+label, pressed: on === id ? 'true' : 'false',
+bg: on === id ? '#d7dae0' : 'transparent', fg: on === id ? '#0c0d14' : '#d7dae0',
+pick: () => this.setState({ filter: id })
+}));
+const items = all.filter((x) => on === 'all' || x.type === on).map((x) => ({ ...x, color: colors[x.type] }));
+return { accent, filters, items };
+}
+}
+</script>
+</body>
+</html>

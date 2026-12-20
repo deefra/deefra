@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playground item</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#d7dae0}a:hover{color:#fff}
+.k{display:inline-flex;align-items:center;min-height:44px;color:#8a91a8;text-decoration:none}
+.k:hover{color:#fff}
+.b{min-height:36px;padding:0 12px;background:transparent;border:1px solid #3b4256;color:#d7dae0;font:13px 'JetBrains Mono',monospace;cursor:pointer}
+.b:hover{border-color:#d7dae0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #0c0d14; color: #d7dae0; font: 16px/1.6 'JetBrains Mono', monospace; display: flex; flex-direction: column">
+<header style="width: 100%; max-width: 880px; box-sizing: border-box; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; font-size: 14px; border-bottom: 1px solid #1f2333">
+<a class="k" href="BbsHome.dc.html" style="font: 26px 'VT323', monospace; color: #fff">[YOUR NAME]</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 24px">
+<a class="k" href="BbsProjects.dc.html"><span style="color: {{accent}}">[P]</span>&nbsp;projects</a>
+<a class="k" href="BbsPlayground.dc.html" aria-current="page" style="color: #fff"><span style="color: {{accent}}">[G]</span>&nbsp;playground</a>
+<a class="k" href="BbsContact.dc.html"><span style="color: {{accent}}">[C]</span>&nbsp;contact</a>
+</nav>
+</header>
+<main style="flex: 1; width: 100%; max-width: 880px; box-sizing: border-box; margin: 0 auto; padding: 40px 24px 64px">
+<a class="k" href="BbsPlayground.dc.html" style="font-size: 14px"><span style="color: {{accent}}">[B]</span>&nbsp;back to playground</a>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px">
+<h1 style="margin: 0; font: 400 64px/0.95 'VT323', monospace; color: #fff; text-shadow: 3px 3px 0 {{accent}}">[calculator]</h1>
+<span style="font-size: 14px; color: #5a6178"><span style="color: #5ce1e6">[tool]</span> · added [MM/YY]</span>
+</div>
+
+<section aria-label="[calculator]" style="margin-top: 28px; border: 3px double #3b4256">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #3b4256; font-size: 13px; color: #8a91a8">
+<span>┤ [calculator] ├</span>
+<span style="display: flex; gap: 8px"><button type="button" class="b">restart</button><button type="button" class="b">fullscreen</button></span>
+</div>
+<div style="aspect-ratio: 16 / 10; background: #12141f; display: flex; align-items: center; justify-content: center; color: #5a6178; font-size: 14px">[ your toy runs here ]</div>
+</section>
+
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 2 1 360px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-size: 14px; color: #8a91a8; font-weight: 400">about</h2>
+<p style="margin: 0">[Two or three sentences: why you made it and anything interesting about how it works.]</p>
+</div>
+<div style="flex: 1 1 220px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-size: 14px; color: #8a91a8; font-weight: 400">controls</h2>
+<div style="font-size: 15px"><span style="color: #ffd166">[KEY]</span>  [what it does]</div>
+<div style="font-size: 15px"><span style="color: #ffd166">[KEY]</span>  [what it does]</div>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 40px; margin-top: 8px; color: #5ce1e6; font-size: 14px">source ↗</a>
+</div>
+</div>
+
+<div style="margin-top: 40px; padding-top: 20px; border-top: 1px dashed #2a2f40; display: flex; justify-content: flex-end">
+<a class="k" href="BbsToy.dc.html" style="font-size: 14px">next: <span style="color: #fff">&nbsp;[game-one]&nbsp;</span>→</a>
+</div>
+</main>
+<footer style="padding: 16px 24px; text-align: center; font-size: 13px; color: #5a6178">NO CARRIER</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#ff6ad5","options":["#ff6ad5","#5ce1e6","#7cf29a","#ffd166"]},"$preview":{"width":1280,"height":1260}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#ff6ad5' };
+}
+}
+</script>
+</body>
+</html>

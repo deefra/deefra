@@ -1,0 +1,83 @@
+---
+import PageTop from '../components/PageTop.astro';
+import Inner from '../layouts/Inner.astro';
+import { site } from '../site';
+
+const rows = [
+	{ label: 'email', value: site.email, href: `mailto:${site.email}` },
+	{ label: 'github', value: `${site.github.label} ↗`, href: site.github.url },
+	{ label: 'linkedin', value: `${site.linkedin.label} ↗`, href: site.linkedin.url },
+];
+---
+
+<Inner title="contact">
+	<PageTop path="~" command={`finger ${site.owner}`} title="contact" />
+	<p class="intro intro-contact">{site.contactIntro}</p>
+
+	<div class="columns">
+		<div>
+			<h2>reach me</h2>
+			{
+				rows.map(({ label, value, href }) => (
+					<a class="row" href={href}>
+						<span class="accent">{label}</span>
+						<span>{value}</span>
+					</a>
+				))
+			}
+		</div>
+		<form
+			action={site.formEndpoint || `mailto:${site.email}`}
+			method="post"
+			enctype={site.formEndpoint ? undefined : 'text/plain'}
+			data-mailto={site.formEndpoint ? undefined : site.email}
+		>
+			<h2>or leave a message</h2>
+			<!-- Honeypot: people never see it, and Formspree discards submissions that fill it in. -->
+			<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+			<div><label for="c-name">name &gt;</label><input id="c-name" name="name" autocomplete="name" required /></div>
+			<div><label for="c-mail">email &gt;</label><input id="c-mail" name="email" type="email" autocomplete="email" required /></div>
+			<div><label for="c-msg">message &gt;</label><textarea id="c-msg" name="message" rows="3" required></textarea></div>
+			<button type="submit">[ send ]</button>
+			<p class="form-note" role="status"></p>
+		</form>
+	</div>
+</Inner>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.columns form')!;
+	const note = form.querySelector<HTMLElement>('.form-note')!;
+	const button = form.querySelector('button')!;
+
+	form.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		const data = new FormData(form);
+		const { mailto } = form.dataset;
+
+		if (mailto) {
+			const subject = encodeURIComponent(`message from ${data.get('name')}`);
+			const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')} <${data.get('email')}>`);
+			location.href = `mailto:${mailto}?subject=${subject}&body=${body}`;
+			note.textContent = 'opening your mail app…';
+			return;
+		}
+
+		// Send in the background so the visitor never leaves for the form service's page.
+		button.disabled = true;
+		note.textContent = 'sending…';
+		delete note.dataset.state;
+		try {
+			const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+			if (!response.ok) throw new Error(`${response.status}`);
+			form.reset();
+			note.dataset.state = 'sent';
+			note.textContent = 'message sent. thanks!';
+		} catch {
+			// The fields keep their text so nothing has to be retyped.
+			note.dataset.state = 'failed';
+			note.textContent = "couldn't send. try again, or reach me directly.";
+		} finally {
+			button.disabled = false;
+		}
+	});
+</script>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { nav, site } from '../site';
+---
+
+<Base>
+	<main class="home">
+		<div>
+			<h1>{site.name}</h1>
+			<p>backend developer. portfolio + playground.</p>
+		</div>
+		<nav aria-label="Main">
+			{
+				nav.map(({ key, label, href }) => (
+					<a class="opt" href={href} data-hotkey={key.toLowerCase()}>
+						<span class="accent">[{key}]</span>
+						{label}
+					</a>
+				))
+			}
+		</nav>
+		<div class="select"><span class="dim">select &gt;</span>{' '}<span class="cur" aria-hidden="true"></span></div>
+	</main>
+</Base>

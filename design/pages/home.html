@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#d7dae0}a:hover{color:#fff}
+.opt{display:flex;align-items:center;gap:16px;min-height:44px;color:#d7dae0;text-decoration:none;font-size:20px}
+.opt:hover,.opt:focus-visible{color:#0c0d14;background:#d7dae0;outline:none}
+.cur{display:inline-block;width:11px;height:22px;background:#d7dae0;vertical-align:-4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.cur{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #0c0d14; color: #d7dae0; font: 16px/1.6 'JetBrains Mono', monospace; display: flex; flex-direction: column">
+<main style="flex: 1; width: 100%; max-width: 720px; box-sizing: border-box; margin: 0 auto; padding: 96px 24px 48px; display: flex; flex-direction: column; gap: 40px">
+<div>
+<h1 style="margin: 0; font: 400 clamp(64px, 11vw, 120px)/0.9 'VT323', monospace; color: #fff; text-shadow: 3px 3px 0 {{accent}}">[YOUR NAME]</h1>
+<p style="margin: 16px 0 0; color: #8a91a8">backend developer. portfolio + playground.</p>
+</div>
+<nav aria-label="Main" style="display: flex; flex-direction: column">
+<a class="opt" href="BbsProjects.dc.html"><span style="color: {{accent}}">[P]</span>projects</a>
+<a class="opt" href="BbsPlayground.dc.html"><span style="color: {{accent}}">[G]</span>playground</a>
+<a class="opt" href="BbsContact.dc.html"><span style="color: {{accent}}">[C]</span>contact</a>
+</nav>
+<div style="font-size: 20px"><span style="color: #8a91a8">select &gt;</span> <span class="cur" aria-hidden="true"></span></div>
+</main>
+<footer style="padding: 16px 24px; text-align: center; font-size: 13px; color: #5a6178">NO CARRIER</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#ff6ad5","options":["#ff6ad5","#5ce1e6","#7cf29a","#ffd166"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#ff6ad5' };
+}
+}
+</script>
+</body>
+</html>

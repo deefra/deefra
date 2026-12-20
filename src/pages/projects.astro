@@ -1,0 +1,57 @@
+---
+import PageTop from '../components/PageTop.astro';
+import Inner from '../layouts/Inner.astro';
+import { getProjects } from '../content';
+
+const projects = await getProjects();
+const statuses = { live: '● live', 'in-progress': '◐ in progress', archived: 'archived' };
+const links = [
+	['source', 'source'],
+	['live', 'live'],
+	['writeup', 'write-up'],
+] as const;
+---
+
+<Inner title="projects" description="things I've built and run.">
+	<PageTop path="~/projects" command="ls -t" title="projects" />
+	<p class="intro">things I've built and run. newest first.</p>
+
+	<div class="projects">
+		{
+			projects.map(({ data }) => (
+				<article>
+					<div class="project-head">
+						<h2>{data.name}/</h2>
+						<span class="meta">
+							{data.dateLabel ?? data.date.getUTCFullYear()}
+							{data.status && (
+								<Fragment>
+									{' · '}
+									<span class={`status-${data.status}`}>{statuses[data.status]}</span>
+								</Fragment>
+							)}
+						</span>
+					</div>
+					<p>{data.description}</p>
+					<div class="project-foot">
+						<ul class="tags">
+							{data.tags.map((tag) => (
+								<li>{tag}</li>
+							))}
+						</ul>
+						<div class="links">
+							{links.map(
+								([field, label]) =>
+									data[field] && (
+										<a class="ln" href={data[field]}>
+											{label} ↗
+										</a>
+									),
+							)}
+						</div>
+					</div>
+				</article>
+			))
+		}
+	</div>
+</Inner>

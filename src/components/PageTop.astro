@@ -1,0 +1,14 @@
+---
+import { site } from '../site';
+
+interface Props {
+	path: string;
+	command: string;
+	title: string;
+}
+
+const { path, command, title } = Astro.props;
+---
+
+<div class="prompt">guest@{site.host}:<span class="path">{path}</span>{`$ ${command}`}</div>
+<h1 class="display">{title}</h1>

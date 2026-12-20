@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#d7dae0}a:hover{color:#fff}
+.k{display:inline-flex;align-items:center;min-height:44px;color:#8a91a8;text-decoration:none}
+.k:hover{color:#fff}
+.tag{padding:2px 8px;border:1px solid #3b4256;color:#8a91a8;font-size:13px}
+.ln{display:inline-flex;align-items:center;min-height:36px;color:#5ce1e6;text-decoration:none;font-size:14px}
+.ln:hover{color:#fff;text-decoration:underline}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #0c0d14; color: #d7dae0; font: 16px/1.6 'JetBrains Mono', monospace; display: flex; flex-direction: column">
+<header style="width: 100%; max-width: 880px; box-sizing: border-box; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; font-size: 14px; border-bottom: 1px solid #1f2333">
+<a class="k" href="BbsHome.dc.html" style="font: 26px 'VT323', monospace; color: #fff">[YOUR NAME]</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 24px">
+<a class="k" href="BbsProjects.dc.html" aria-current="page" style="color: #fff"><span style="color: {{accent}}">[P]</span>&nbsp;projects</a>
+<a class="k" href="BbsPlayground.dc.html"><span style="color: {{accent}}">[G]</span>&nbsp;playground</a>
+<a class="k" href="BbsContact.dc.html"><span style="color: {{accent}}">[C]</span>&nbsp;contact</a>
+</nav>
+</header>
+<main style="flex: 1; width: 100%; max-width: 880px; box-sizing: border-box; margin: 0 auto; padding: 56px 24px 64px">
+<div style="color: #8a91a8; font-size: 14px">guest@[yourname]:<span style="color: {{accent}}">~/projects</span>$ ls -t</div>
+<h1 style="margin: 12px 0 8px; font: 400 80px/0.9 'VT323', monospace; color: #fff; text-shadow: 3px 3px 0 {{accent}}">projects</h1>
+<p style="margin: 0 0 40px; color: #8a91a8">things I've built and run. newest first.</p>
+
+<article style="padding: 28px 0; border-top: 1px dashed #2a2f40">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px"><h2 style="margin: 0; font-size: 20px; color: {{accent}}">[project-one]/</h2><span style="font-size: 14px; color: #5a6178">[YEAR] · <span style="color: #7cf29a">● live</span></span></div>
+<p style="margin: 10px 0 16px; max-width: 64ch">[Two sentences: what it is, the problem it solves, and the one decision you're proud of.]</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tag">[go]</span><span class="tag">[postgres]</span><span class="tag">[docker]</span></div><div style="display: flex; gap: 20px"><a class="ln" href="#">source ↗</a><a class="ln" href="#">live ↗</a></div></div>
+</article>
+
+<article style="padding: 28px 0; border-top: 1px dashed #2a2f40">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px"><h2 style="margin: 0; font-size: 20px; color: {{accent}}">[project-two]/</h2><span style="font-size: 14px; color: #5a6178">[YEAR] · <span style="color: #7cf29a">● live</span></span></div>
+<p style="margin: 10px 0 16px; max-width: 64ch">[Two sentences: what it is, the problem it solves, and the one decision you're proud of.]</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tag">[rust]</span><span class="tag">[kafka]</span></div><div style="display: flex; gap: 20px"><a class="ln" href="#">source ↗</a><a class="ln" href="#">write-up ↗</a></div></div>
+</article>
+
+<article style="padding: 28px 0; border-top: 1px dashed #2a2f40">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px"><h2 style="margin: 0; font-size: 20px; color: {{accent}}">[project-three]/</h2><span style="font-size: 14px; color: #5a6178">[YEAR] · <span style="color: #ffd166">◐ in progress</span></span></div>
+<p style="margin: 10px 0 16px; max-width: 64ch">[Two sentences: what it is, the problem it solves, and the one decision you're proud of.]</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tag">[python]</span><span class="tag">[redis]</span></div><div style="display: flex; gap: 20px"><a class="ln" href="#">source ↗</a></div></div>
+</article>
+
+<article style="padding: 28px 0; border-top: 1px dashed #2a2f40; border-bottom: 1px dashed #2a2f40">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px"><h2 style="margin: 0; font-size: 20px; color: {{accent}}">[project-four]/</h2><span style="font-size: 14px; color: #5a6178">[YEAR] · archived</span></div>
+<p style="margin: 10px 0 16px; max-width: 64ch">[Two sentences: what it is, the problem it solves, and the one decision you're proud of.]</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tag">[node]</span><span class="tag">[sqlite]</span></div><div style="display: flex; gap: 20px"><a class="ln" href="#">source ↗</a></div></div>
+</article>
+</main>
+<footer style="padding: 16px 24px; text-align: center; font-size: 13px; color: #5a6178">NO CARRIER</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#ff6ad5","options":["#ff6ad5","#5ce1e6","#7cf29a","#ffd166"]},"$preview":{"width":1280,"height":1280}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#ff6ad5' };
+}
+}
+</script>
+</body>
+</html>

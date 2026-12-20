@@ -1,0 +1,10 @@
+---
+import PageTop from '../components/PageTop.astro';
+import Inner from '../layouts/Inner.astro';
+import { BASE } from '../site';
+---
+
+<Inner title="not found">
+	<PageTop path="~" command="cd missing" title="404" />
+	<p class="intro">no such file or directory. <a class="ln" href={`${BASE}/`}>back home</a></p>
+</Inner>

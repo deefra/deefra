@@ -1,0 +1,35 @@
+---
+import Base from './Base.astro';
+import { BASE, nav, site } from '../site';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<Base title={title} description={description}>
+	<header class="top">
+		<a class="k brand" href={`${BASE}/`}>{site.name}</a>
+		<nav aria-label="Main">
+			{
+				nav.map(({ key, label, href }) => (
+					<a
+						class="k"
+						href={href}
+						data-hotkey={key.toLowerCase()}
+						aria-current={path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined}
+					>
+						<span class="accent">[{key}]</span>&nbsp;{label}
+					</a>
+				))
+			}
+		</nav>
+	</header>
+	<main class="inner">
+		<slot />
+	</main>
+</Base>
